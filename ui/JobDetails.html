@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Details</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">CodeJobs</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Jobs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Terms</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Help</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Privacy</a>
+          </li>
+        </ul>
+
+        <!-- B -->
+        <div class="d-flex gap-2">
+          <a href="/profile" class="btn btn-primary">My Profile</a>
+          <form method="post" action="/logout">
+            <button class="btn btn-outline-primary" type="submit">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <!-- FORM SECTION -->
+  <section>
+    <div class="container mt-5 p-5 w-75 bg-light rounded shadow">
+  
+      <header class="mb-4">
+        <h1 class="display-5 fw-bold ">@Model.JobTitle</h1>
+        <p class="text-muted fst-italic">@Model.Location &mdash; @Model.EmploymentType &mdash; @Model.ExperienceLevel</p>
+      </header>
+  
+      <div class="mb-4">
+        <h4 class="mb-3">Job Description</h4>
+        <p class="fs-5">@Model.JobDescription</p>
+      </div>
+  
+      <div class="mb-4">
+        <h4 class="mb-3">Required Skills</h4>
+        <ul class="list-group list-group-flush fs-6">
+          @foreach(var skill in Model.RequiredSkills.Split(','))
+          {
+            <li class="list-group-item">@skill.Trim()</li>
+          }
+        </ul>
+      </div>
+  
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h5>Salary Range</h5>
+          <p>@(string.IsNullOrWhiteSpace(Model.SalaryRange) ? "Not specified" : Model.SalaryRange)</p>
+        </div>
+        <div class="col-md-6">
+          <h5>Contact Email</h5>
+          <p><a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></p>
+        </div>
+      </div>
+  
+      <div class="d-flex justify-content-end mt-5">
+        <a href="/Job/Apply/@Model.Id" class="btn btn-primary ">Apply Now</a>
+      </div>
+      
+    </div>
+  </section>
+  
+</body>
+</html>
